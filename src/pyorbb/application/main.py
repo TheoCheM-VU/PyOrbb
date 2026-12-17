@@ -350,6 +350,7 @@ class MplCanvas(FigureCanvas):
                         print("".join(traceback.format_exception(type(e), e, e.__traceback__)))
                         QtWidgets.QMessageBox.critical(self, 'Error', 'There was an issue with running densf.\nUse preferences > Set AMS Path to set the AMS installation path.')
                 scene.draw_dual_isosurface(data, colorm=c1, colorp=c2)
+                
                 scene.draw_text(str(orb))
 
             if draw_type == 'sum':
@@ -357,6 +358,7 @@ class MplCanvas(FigureCanvas):
                 overlap_sign = np.sign(orb[0] @ orb[1])
                 if overlap_sign == 0:
                     overlap_sign = 1
+                mol.guess_bonds()
                 scene.draw_molecule(mol)
 
                 c1, c2 = ([1, 0, 0], [0, 0, 1]) if orb[0].occupied else ([1, .5, 0], [0, 1, 1])
@@ -381,6 +383,7 @@ class MplCanvas(FigureCanvas):
             if draw_type == 'overlap':
                 c1, c2 = [0, 1, 0], [1, 0, 1]
                 mol = orb[0].molecule + orb[1].molecule
+                mol.guess_bonds()
                 scene.draw_molecule(mol)
                 try:
                     cub1 = orb[0].vtk_file(gridsize=gridsize, preambles=preambles, grid_around_mol=mol)
